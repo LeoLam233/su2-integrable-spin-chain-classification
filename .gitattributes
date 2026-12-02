@@ -1,0 +1,5 @@
+# Preserve the published hashes on every checkout.
+* -text
+classification.tex text eol=lf
+classification.pdf binary
+*.tar.gz binary

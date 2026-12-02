@@ -1,0 +1,16 @@
+--- Checking AllSpin.OperatorClassification ---
+AllSpin.OperatorClassification EXIT=0
+--- Checking AllSpin.LocalChargeDescent ---
+AllSpin.LocalChargeDescent EXIT=0
+--- Checking AllSpin.InfiniteChainBoost ---
+AllSpin.InfiniteChainBoost EXIT=0
+--- Checking AllSpin.EndpointInjectivity ---
+AllSpin.EndpointInjectivity EXIT=0
+--- Checking AllSpin.PhysicalChain ---
+AllSpin.PhysicalChain EXIT=0
+--- Checking AllSpin.FamilyVPhysical ---
+AllSpin.FamilyVPhysical EXIT=0
+--- Checking AllSpin.PhysicalTheorem1 ---
+AllSpin.PhysicalTheorem1 EXIT=0
+--- Checking AllSpin.Theorem1 ---
+AllSpin.Theorem1 EXIT=0

@@ -1,0 +1,2 @@
+direct_anchors.tsv {'DIRECT_ANCHORS_V1': 1, 'ROOT': 36, 'BODY': 7526, 'TYPE': 1169, 'END': 1}
+kernel_dependency_dag.tsv {'KERNEL_DAG_V1': 1, 'ROOT': 36, 'DECL': 4998, 'TYPE': 91569, 'BODY': 378934, 'STRUCTURE': 8, 'END': 1}

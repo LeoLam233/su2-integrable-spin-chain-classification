@@ -1,0 +1,308 @@
+AllSpin.theorem1_physical : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (lam : Fin (n + 1) → ℝ),
+      AllSpin.NonconstantSpec lam →
+        (AllSpin.PhysicalRC n (∑ j, ↑(lam j) • AllSpin.pairProj n j) ↔ AllSpin.InFiveFamilies n lam)
+'AllSpin.theorem1_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.theorem1_physical_necessity : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (lam : Fin (n + 1) → ℝ),
+      AllSpin.NonconstantSpec lam →
+        AllSpin.PhysicalRC n (∑ j, ↑(lam j) • AllSpin.pairProj n j) → AllSpin.InFiveFamilies n lam
+'AllSpin.theorem1_physical_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.theorem1_physical_sufficiency_I_to_IV : ∀ (n : ℕ),
+  1 ≤ n →
+    AllSpin.PhysicalRC n (∑ j, ↑(AllSpin.familyI n j) • AllSpin.pairProj n j) ∧
+      AllSpin.PhysicalRC n (∑ j, ↑(AllSpin.familyII n j) • AllSpin.pairProj n j) ∧
+        AllSpin.PhysicalRC n (∑ j, ↑(AllSpin.familyIII n j) • AllSpin.pairProj n j) ∧
+          AllSpin.PhysicalRC n (∑ j, ↑(AllSpin.familyIV n j) • AllSpin.pairProj n j)
+'AllSpin.theorem1_physical_sufficiency_I_to_IV' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.physicalRC_familyV : AllSpin.PhysicalRC 6 (∑ j, ↑(AllSpin.familyV j) • AllSpin.pairProj 6 j)
+'AllSpin.physicalRC_familyV' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.F_phys_eq_recouplingF : ∀ (n d : ℕ), d ≤ n → AllSpin.F_phys n d = Matrix.of (AllSpin.recouplingF n d)
+'AllSpin.F_phys_eq_recouplingF' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.hXXX_res_physical : ∀ (n k : ℕ),
+  1 ≤ n →
+    3 ≤ k →
+      ∀ (hkn : k ≤ n) (ε : ℝ),
+        0 < ε →
+          ε < 1 / 2 →
+            have m := n - k;
+            have F := AllSpin.physicalFblock n k hkn;
+            have RA := fun z => Matrix.diagonal fun i => AllSpin.rhoXXX n (n - ↑i) z;
+            have RB := fun z => F.mat * RA z * F.mat;
+            have u := fun i => if ↑i = k then 1 else 0;
+            have v := F.mat.mulVec u;
+            RA (↑(m + 1) - ε) * AllSpin.outer v v * RA ε = RB ε * AllSpin.outer u u * RB (↑(m + 1) - ε)
+'AllSpin.hXXX_res_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.R_xxx_ybe_pos : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ {s z : ℝ},
+      0 < s →
+        s < 1 / 4 →
+          0 < z →
+            z < 1 / 4 →
+              AllSpin.embed12 n (AllSpin.R_xxx n s) * AllSpin.embed23 n (AllSpin.R_xxx n (s + z)) *
+                  AllSpin.embed12 n (AllSpin.R_xxx n z) =
+                AllSpin.embed23 n (AllSpin.R_xxx n z) * AllSpin.embed12 n (AllSpin.R_xxx n (s + z)) *
+                  AllSpin.embed23 n (AllSpin.R_xxx n s)
+'AllSpin.R_xxx_ybe_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.physicalRC_familyIII : ∀ (n : ℕ),
+  1 ≤ n → AllSpin.PhysicalRC n (∑ j, ↑(AllSpin.familyIII n j) • AllSpin.pairProj n j)
+'AllSpin.physicalRC_familyIII' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.F_n4_J1_phys_diag : AllSpin.F_n4_J1_phys.mat 0 0 = 1 / 5 ∧
+  AllSpin.F_n4_J1_phys.mat 1 1 = 1 / 2 ∧ AllSpin.F_n4_J1_phys.mat 2 2 = 3 / 10
+'AllSpin.F_n4_J1_phys_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.physicalSpinRecouplingData : (n : ℕ) → 1 ≤ n → AllSpin.SpinRecouplingData n
+'AllSpin.physicalSpinRecouplingData' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.endpoint_comm_injective_left : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (lam : Fin (n + 1) → ℝ),
+      AllSpin.NonconstantSpec lam →
+        ∀ (b : AllSpin.Mat1 n),
+          Matrix.trace b = 0 → AllSpin.comm (AllSpin.kron b 1) (AllSpin.hTraceless n lam) = 0 → b = 0
+'AllSpin.endpoint_comm_injective_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.endpoint_comm_injective_right : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (lam : Fin (n + 1) → ℝ),
+      AllSpin.NonconstantSpec lam →
+        ∀ (b : AllSpin.Mat1 n),
+          Matrix.trace b = 0 → AllSpin.comm (AllSpin.kron 1 b) (AllSpin.hTraceless n lam) = 0 → b = 0
+'AllSpin.endpoint_comm_injective_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.two_site_constraint_physical : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (lam : Fin (n + 1) → ℝ),
+      AllSpin.NonconstantSpec lam →
+        ∀ (X : ℤ → AllSpin.Mat2 n),
+          (∀ (i : ℤ), AllSpin.tr2_1 n (X i) = 0) →
+            (∀ (i : ℤ), AllSpin.tr2_2 n (X i) = 0) →
+              (∀ (i : ℤ),
+                  AllSpin.comm (AllSpin.embed12 n (X i)) (AllSpin.embed23 n (AllSpin.hTraceless n lam)) =
+                    AllSpin.comm (AllSpin.embed12 n (AllSpin.hTraceless n lam)) (AllSpin.embed23 n (X (i + 1)))) →
+                ∃ b, ∀ (i : ℤ), X i = b • AllSpin.hTraceless n lam
+'AllSpin.two_site_constraint_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.hokkyo_theorem1_physical : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (lam : Fin (n + 1) → ℝ),
+      AllSpin.NonconstantSpec lam →
+        AllSpin.InFiveFamilies n lam →
+          (∀ (m : ℕ), AllSpin.IsTransInv (AllSpin.physBoostQ n lam m)) ∧
+            (∀ (m : ℕ), (AllSpin.physBoostQ n lam m).HasRange (m + 2)) ∧
+              (∀ (m : ℕ), (AllSpin.physBoostQ n lam m).blk 0 (m + 2) ≠ 0) ∧
+                (∀ (m : ℕ), AllSpin.infComm (AllSpin.physInfH n lam) (AllSpin.physBoostQ n lam m) = 0) ∧
+                  ∀ (m₁ m₂ : ℕ), AllSpin.infComm (AllSpin.physBoostQ n lam m₁) (AllSpin.physBoostQ n lam m₂) = 0
+'AllSpin.hokkyo_theorem1_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.hokkyo_corollary2_physical : ∀ (n N : ℕ) [inst : NeZero N],
+  1 ≤ n →
+    ∀ (lam : Fin (n + 1) → ℝ),
+      AllSpin.NonconstantSpec lam →
+        AllSpin.InFiveFamilies n lam →
+          (∀ (m : ℕ), 2 * (m + 2) ≤ N → AllSpin.toRing N (AllSpin.physBoostQ n lam m) (m + 2) ≠ 0) ∧
+            (∀ (m : ℕ),
+                2 * (m + 4) < N →
+                  AllSpin.comm (AllSpin.ringHam n N (∑ j, ↑(lam j) • AllSpin.pairProj n j))
+                      (AllSpin.toRing N (AllSpin.physBoostQ n lam m) (m + 2)) =
+                    0) ∧
+              ∀ (m₁ m₂ : ℕ),
+                2 * (m₁ + m₂ + 4) < N →
+                  AllSpin.comm (AllSpin.toRing N (AllSpin.physBoostQ n lam m₁) (m₁ + 2))
+                      (AllSpin.toRing N (AllSpin.physBoostQ n lam m₂) (m₂ + 2)) =
+                    0
+'AllSpin.hokkyo_corollary2_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AllSpin.hokkyo_prop12_descent_step : ∀ {n : ℕ},
+  1 ≤ n →
+    ∀ (lam : Fin (n + 1) → ℝ),
+      AllSpin.NonconstantSpec lam →
+        ∀ (m : ℕ),
+          1 ≤ m →
+            ∀ (q : ℤ → AllSpin.BlockOp n (m + 2)),
+              (∀ (i : ℤ), AllSpin.IsTracelessBlock (m + 2) (q i)) →
+                (∀ (i : ℤ),
+                    AllSpin.opL n lam (q (i + 1)) - AllSpin.opR n lam (q i) =
+                      AllSpin.projExactBlock (m + 3) (AllSpin.F_sum n lam (m + 1))) →
+                  ∃ q',
+                    (∀ (i : ℤ), AllSpin.IsTracelessBlock (m + 1) (q' i)) ∧
+                      ∀ (i : ℤ),
+                        AllSpin.opL n lam (q' (i + 1)) - AllSpin.opR n lam (q' i) =
+                          AllSpin.projExactBlock (m + 2) (AllSpin.F_sum n lam m)
+'AllSpin.hokkyo_prop12_descent_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AllSpin.hokkyo_descent_to_range3 : ∀ {n : ℕ},
+  1 ≤ n →
+    ∀ (lam : Fin (n + 1) → ℝ),
+      AllSpin.NonconstantSpec lam →
+        ∀ (m : ℕ),
+          1 ≤ m →
+            (∃ q,
+                (∀ (i : ℤ), AllSpin.IsTracelessBlock (m + 1) (q i)) ∧
+                  ∀ (i : ℤ),
+                    AllSpin.opL n lam (q (i + 1)) - AllSpin.opR n lam (q i) =
+                      AllSpin.projExactBlock (m + 2) (AllSpin.F_sum n lam m)) →
+              ∃ q3,
+                (∀ (i : ℤ), AllSpin.IsTracelessBlock 2 (q3 i)) ∧
+                  ∀ (i : ℤ),
+                    AllSpin.opL n lam (q3 (i + 1)) - AllSpin.opR n lam (q3 i) =
+                      AllSpin.projExactBlock 3 (AllSpin.F_sum n lam 1)
+'AllSpin.hokkyo_descent_to_range3' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.ring_conserved_charge_implies_inFiveFamilies : ∀ (n N k : ℕ) [inst : NeZero N],
+  1 ≤ n →
+    3 ≤ k →
+      2 * (k + 1) ≤ N →
+        ∀ (lam : Fin (n + 1) → ℝ),
+          AllSpin.NonconstantSpec lam →
+            ∀ (q : ZMod N → (r : ℕ) → AllSpin.BlockOp n r),
+              (∀ (j : ZMod N) (r : ℕ), AllSpin.IsTracelessBlock r (q j r)) →
+                (∃ j₀, q j₀ k ≠ 0) →
+                  AllSpin.comm (AllSpin.ringHam n N (∑ j, ↑(lam j) • AllSpin.pairProj n j))
+                        (∑ r ∈ Finset.Icc 1 k, ∑ j, AllSpin.embedRing j (q j r)) =
+                      0 →
+                    AllSpin.InFiveFamilies n lam
+'AllSpin.ring_conserved_charge_implies_inFiveFamilies' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.corollary2_physical_ring : ∀ (n N : ℕ) [inst : NeZero N],
+  1 ≤ n →
+    ∀ (lam : Fin (n + 1) → ℝ),
+      AllSpin.NonconstantSpec lam →
+        ((∃ k q,
+              3 ≤ k ∧
+                2 * (k + 1) ≤ N ∧
+                  (∀ (j : ZMod N) (r : ℕ), AllSpin.IsTracelessBlock r (q j r)) ∧
+                    (∃ j₀, q j₀ k ≠ 0) ∧
+                      AllSpin.comm (AllSpin.ringHam n N (∑ j, ↑(lam j) • AllSpin.pairProj n j))
+                          (∑ r ∈ Finset.Icc 1 k, ∑ j, AllSpin.embedRing j (q j r)) =
+                        0) →
+            AllSpin.InFiveFamilies n lam) ∧
+          (AllSpin.InFiveFamilies n lam →
+            (∀ (m : ℕ), 2 * (m + 2) ≤ N → AllSpin.toRing N (AllSpin.physBoostQ n lam m) (m + 2) ≠ 0) ∧
+              (∀ (m : ℕ),
+                  2 * (m + 4) < N →
+                    AllSpin.comm (AllSpin.ringHam n N (∑ j, ↑(lam j) • AllSpin.pairProj n j))
+                        (AllSpin.toRing N (AllSpin.physBoostQ n lam m) (m + 2)) =
+                      0) ∧
+                ∀ (m₁ m₂ : ℕ),
+                  2 * (m₁ + m₂ + 4) < N →
+                    AllSpin.comm (AllSpin.toRing N (AllSpin.physBoostQ n lam m₁) (m₁ + 2))
+                        (AllSpin.toRing N (AllSpin.physBoostQ n lam m₂) (m₂ + 2)) =
+                      0)
+'AllSpin.corollary2_physical_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.infinite_conserved_charge_implies_inFiveFamilies : ∀ (n k : ℕ),
+  1 ≤ n →
+    3 ≤ k →
+      ∀ (lam : Fin (n + 1) → ℝ),
+        AllSpin.NonconstantSpec lam →
+          ∀ (Q : AllSpin.InfOp n),
+            Q.HasRange k →
+              (∃ i₀, Q.blk i₀ k ≠ 0) → AllSpin.infComm (AllSpin.physInfH n lam) Q = 0 → AllSpin.InFiveFamilies n lam
+'AllSpin.infinite_conserved_charge_implies_inFiveFamilies' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.corollary2_physical_infinite : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (lam : Fin (n + 1) → ℝ),
+      AllSpin.NonconstantSpec lam →
+        ((∃ k Q, 3 ≤ k ∧ Q.HasRange k ∧ (∃ i₀, Q.blk i₀ k ≠ 0) ∧ AllSpin.infComm (AllSpin.physInfH n lam) Q = 0) →
+            AllSpin.InFiveFamilies n lam) ∧
+          (AllSpin.InFiveFamilies n lam →
+            (∀ (m : ℕ), AllSpin.IsTransInv (AllSpin.physBoostQ n lam m)) ∧
+              (∀ (m : ℕ), (AllSpin.physBoostQ n lam m).HasRange (m + 2)) ∧
+                (∀ (m : ℕ), (AllSpin.physBoostQ n lam m).blk 0 (m + 2) ≠ 0) ∧
+                  (∀ (m : ℕ), AllSpin.infComm (AllSpin.physInfH n lam) (AllSpin.physBoostQ n lam m) = 0) ∧
+                    ∀ (m₁ m₂ : ℕ), AllSpin.infComm (AllSpin.physBoostQ n lam m₁) (AllSpin.physBoostQ n lam m₂) = 0)
+'AllSpin.corollary2_physical_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.su2_invariant2_hermitian_spectral_decomp : ∀ (n : ℕ) (h : Matrix (AllSpin.Site2 n) (AllSpin.Site2 n) ℂ),
+  h.conjTranspose = h → AllSpin.IsSU2Invariant2 n h → ∃! lam, h = ∑ j, ↑(lam j) • AllSpin.pairProj n j
+'AllSpin.su2_invariant2_hermitian_spectral_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.theorem1_physical_operator : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (h : Matrix (AllSpin.Site2 n) (AllSpin.Site2 n) ℂ),
+      h.conjTranspose = h →
+        AllSpin.IsSU2Invariant2 n h → (¬∃ c, h = c • 1) → (AllSpin.PhysicalRC n h ↔ AllSpin.InFiveFamiliesOp n h)
+'AllSpin.theorem1_physical_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AllSpin.ring_canonical_decomp : ∀ {n N : ℕ} [inst : NeZero N],
+  ∀ r ≤ N,
+    ∀ (O : ZMod N → AllSpin.BlockOp n r),
+      ∃ c q,
+        (∀ (j : ZMod N) (s : ℕ), AllSpin.IsTracelessBlock s (q j s)) ∧
+          ∑ j, AllSpin.embedRing j (O j) = c • 1 + ∑ s ∈ Finset.Icc 1 r, ∑ j, AllSpin.embedRing j (q j s)
+'AllSpin.ring_canonical_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.corollary2_physical_ring_operator : ∀ (n N : ℕ) [inst : NeZero N],
+  1 ≤ n →
+    ∀ (h : Matrix (AllSpin.Site2 n) (AllSpin.Site2 n) ℂ),
+      h.conjTranspose = h →
+        AllSpin.IsSU2Invariant2 n h →
+          (¬∃ c, h = c • 1) →
+            ((∃ k Q,
+                  3 ≤ k ∧
+                    2 * (k + 1) ≤ N ∧ AllSpin.HasExactRingRange n N k Q ∧ AllSpin.comm (AllSpin.ringHam n N h) Q = 0) →
+                AllSpin.InFiveFamiliesOp n h) ∧
+              (AllSpin.InFiveFamiliesOp n h →
+                ∃ Q,
+                  (∀ (m : ℕ), 2 * (m + 2) ≤ N → AllSpin.HasExactRingRange n N (m + 2) (Q m)) ∧
+                    (∀ (m : ℕ), 2 * (m + 4) < N → AllSpin.comm (AllSpin.ringHam n N h) (Q m) = 0) ∧
+                      ∀ (m₁ m₂ : ℕ), 2 * (m₁ + m₂ + 4) < N → AllSpin.comm (Q m₁) (Q m₂) = 0)
+'AllSpin.corollary2_physical_ring_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.corollary2_physical_infinite_operator : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (h : Matrix (AllSpin.Site2 n) (AllSpin.Site2 n) ℂ) (hherm : h.conjTranspose = h)
+      (hinv : AllSpin.IsSU2Invariant2 n h),
+      (¬∃ c, h = c • 1) →
+        ((∃ k Q, 3 ≤ k ∧ Q.HasExactRange k ∧ AllSpin.infComm (AllSpin.infHamOfOp n h hherm hinv) Q = 0) →
+            AllSpin.InFiveFamiliesOp n h) ∧
+          (AllSpin.InFiveFamiliesOp n h →
+            ∃ Q,
+              (∀ (m : ℕ), AllSpin.IsTransInv (Q m)) ∧
+                (∀ (m : ℕ), (Q m).HasExactRange (m + 2)) ∧
+                  (∀ (m : ℕ), AllSpin.infComm (AllSpin.infHamOfOp n h hherm hinv) (Q m) = 0) ∧
+                    ∀ (m₁ m₂ : ℕ), AllSpin.infComm (Q m₁) (Q m₂) = 0)
+'AllSpin.corollary2_physical_infinite_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.R_braid_eq_cXXX_mul_Rxxx_complex : ∀ (n : ℕ),
+  1 ≤ n → ∀ {z : ℂ}, AllSpin.XXXOffPoles n z → AllSpin.R_braid n (-z) = AllSpin.cXXX n (-z) • AllSpin.R_xxx_complex n z
+'AllSpin.R_braid_eq_cXXX_mul_Rxxx_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.R_xxx_complex_eq_normalized_fusion : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ {z : ℂ},
+      AllSpin.XXXOffPoles n z →
+        AllSpin.cXXX n (-z) ≠ 0 → AllSpin.R_xxx_complex n z = (AllSpin.cXXX n (-z))⁻¹ • AllSpin.R_braid n (-z)
+'AllSpin.R_xxx_complex_eq_normalized_fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.hasDerivAt_rhoXXXComplex_zero : ∀ (n j : ℕ),
+  j ≤ n → HasDerivAt (AllSpin.rhoXXXComplex n j) (2 * (↑(AllSpin.harmonic n) - ↑(AllSpin.harmonic j))) 0
+'AllSpin.hasDerivAt_rhoXXXComplex_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.R_xxx_complex_mul_neg : ∀ (n : ℕ) {z : ℂ},
+  AllSpin.XXXOffPoles n z → AllSpin.XXXOffPoles n (-z) → AllSpin.R_xxx_complex n z * AllSpin.R_xxx_complex n (-z) = 1
+'AllSpin.R_xxx_complex_mul_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.xxxOffPoles_of_im_ne_zero : ∀ (n : ℕ) {z : ℂ}, z.im ≠ 0 → AllSpin.XXXOffPoles n z
+'AllSpin.xxxOffPoles_of_im_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.xxxDenominator_eval_ne_zero_iff : ∀ (n : ℕ) (z : ℂ),
+  Polynomial.eval z (AllSpin.xxxDenominator n) ≠ 0 ↔ AllSpin.XXXOffPoles n z
+'AllSpin.xxxDenominator_eval_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.xxxDenominator_eval_ne_zero : ∀ (n : ℕ) {z : ℂ},
+  AllSpin.XXXOffPoles n z → Polynomial.eval z (AllSpin.xxxDenominator n) ≠ 0
+'AllSpin.xxxDenominator_eval_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.xxxCleared_ybe : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ (s z : ℂ),
+      (AllSpin.xxxPolynomialEval s) (AllSpin.xxxClearedOn n (AllSpin.embed12 n)) *
+            (AllSpin.xxxPolynomialEval (s + z)) (AllSpin.xxxClearedOn n (AllSpin.embed23 n)) *
+          (AllSpin.xxxPolynomialEval z) (AllSpin.xxxClearedOn n (AllSpin.embed12 n)) =
+        (AllSpin.xxxPolynomialEval z) (AllSpin.xxxClearedOn n (AllSpin.embed23 n)) *
+            (AllSpin.xxxPolynomialEval (s + z)) (AllSpin.xxxClearedOn n (AllSpin.embed12 n)) *
+          (AllSpin.xxxPolynomialEval s) (AllSpin.xxxClearedOn n (AllSpin.embed23 n))
+'AllSpin.xxxCleared_ybe' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.R_xxx_complex_ybe : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ {s z : ℂ},
+      AllSpin.XXXOffPoles n s →
+        AllSpin.XXXOffPoles n z →
+          AllSpin.XXXOffPoles n (s + z) →
+            AllSpin.embed12 n (AllSpin.R_xxx_complex n s) * AllSpin.embed23 n (AllSpin.R_xxx_complex n (s + z)) *
+                AllSpin.embed12 n (AllSpin.R_xxx_complex n z) =
+              AllSpin.embed23 n (AllSpin.R_xxx_complex n z) * AllSpin.embed12 n (AllSpin.R_xxx_complex n (s + z)) *
+                AllSpin.embed23 n (AllSpin.R_xxx_complex n s)
+'AllSpin.R_xxx_complex_ybe' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllSpin.R_xxx_ybe_offPoles : ∀ (n : ℕ),
+  1 ≤ n →
+    ∀ {s z : ℝ},
+      AllSpin.XXXOffPoles n ↑s →
+        AllSpin.XXXOffPoles n ↑z →
+          AllSpin.XXXOffPoles n ↑(s + z) →
+            AllSpin.embed12 n (AllSpin.R_xxx n s) * AllSpin.embed23 n (AllSpin.R_xxx n (s + z)) *
+                AllSpin.embed12 n (AllSpin.R_xxx n z) =
+              AllSpin.embed23 n (AllSpin.R_xxx n z) * AllSpin.embed12 n (AllSpin.R_xxx n (s + z)) *
+                AllSpin.embed23 n (AllSpin.R_xxx n s)
+'AllSpin.R_xxx_ybe_offPoles' depends on axioms: [propext, Classical.choice, Quot.sound]

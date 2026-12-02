@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preferred citation when referring to the paper."
+title: "All-spin classification of isotropic nearest-neighbour integrable chains"
+authors:
+  - family-names: Lin
+    given-names: Dehao
+    affiliation: "School of Physics, Sun Yat-sen University, Guangzhou 510275, China"
+    email: lindh9@mail2.sysu.edu.cn
+version: 1.0.0
+date-released: 2026-12-02
+repository-code: "https://github.com/LeoLam233/su2-integrable-spin-chain-classification"
+preferred-citation:
+  type: unpublished
+  title: "All-spin classification of isotropic nearest-neighbour integrable chains"
+  authors:
+    - family-names: Lin
+      given-names: Dehao
+      affiliation: "School of Physics, Sun Yat-sen University, Guangzhou 510275, China"
+      email: lindh9@mail2.sysu.edu.cn
+  year: 2026
+  month: 12
+  url: "https://github.com/LeoLam233/su2-integrable-spin-chain-classification/releases/tag/v1.0.0"
