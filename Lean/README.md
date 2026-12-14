@@ -1,6 +1,6 @@
 # Lean formalization
 
-This is the complete formalization of the all-spin classification and its local-conservation corollaries. The root module is [AllSpin.lean](AllSpin.lean).
+[AllSpin.lean](AllSpin.lean) imports the classification theorem and its local-conservation corollaries.
 
 ## Paper-to-Lean map
 
@@ -12,7 +12,7 @@ This is the complete formalization of the all-spin classification and its local-
 | Appendix B. Canonical hierarchy and its finite-ring bounds | [`AllSpin.hokkyo_theorem1_physical`](AllSpin/InfiniteChainBoost.lean#L4542), [`AllSpin.hokkyo_corollary2_physical`](AllSpin/InfiniteChainBoost.lean#L4582) |
 | Rational fusion lemma. Normalized Yang–Baxter equation over complex parameters with s, z, and s + z away from the spectral poles | [`AllSpin.R_xxx_complex_ybe`](AllSpin/RationalXXXOffPoles.lean#L361) |
 
-The operator-level entry points express SU(2) symmetry by commutation with the total spin generators. Section 2 of the paper gives the equivalence with invariance under the group action. The map pairs mathematical statements with their formal interfaces. The paper uses a direct orbit calculation for family II and a rational highest-weight calculation for the spin-three sufficiency check.
+The operator-level entry points express SU(2) symmetry by commutation with the total spin generators. Section 2 of the paper gives the equivalence with invariance under the group action. The paper uses a direct orbit calculation for family II and a rational highest-weight calculation for the spin-three sufficiency check.
 
 ## Replay
 
@@ -23,6 +23,6 @@ elan toolchain install leanprover/lean4:v4.34.1
 bash verification/verify.sh ./verification_output
 ```
 
-The verifier uses the pinned [Lean toolchain](lean-toolchain) and [dependency commits](lake-manifest.json). A clean replay uses the official mathlib dependency cache and builds the project without any existing project build products. See the [verification instructions](verification/README.md) for the stages and options, and the [verification record](evidence/README.md) for the accepted run and source hashes.
+The verifier uses the pinned [Lean toolchain](lean-toolchain) and [dependency commits](lake-manifest.json). A clean replay uses the official mathlib dependency cache and builds the project without any existing project build products. See the [verification instructions](verification/README.md) for the stages and options, and the [verification record](evidence/README.md) for the build results and source hashes.
 
 Copyright © 2026 Dehao Lin. See [Apache-2.0](LICENSE) and the [third-party notices](THIRD_PARTY_NOTICES.md).
