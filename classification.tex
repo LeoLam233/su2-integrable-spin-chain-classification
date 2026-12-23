@@ -33,7 +33,7 @@
 \maketitle
 \thispagestyle{plain}
 \begin{abstract}
-We classify the Hermitian $SU(2)$-invariant nearest-neighbour Hamiltonian
+We classify the non-scalar Hermitian $SU(2)$-invariant nearest-neighbour Hamiltonian
 densities on every nontrivial irreducible spin representation that
 satisfy the Reshetikhin condition. Up to affine equivalence, the
 solutions are the four classical families and the exceptional spin-three
@@ -1055,13 +1055,21 @@ and commutes with the wrapped $Q_j$ for $2(m+j+4)<N$.
 These sufficient bounds and Theorem~\ref{main} give
 Corollary~\ref{cor:charges}.
 
+\Needspace{8\baselineskip}
+\paragraph{Formalization.}
+The \href{https://github.com/LeoLam233/su2-integrable-spin-chain-classification/blob/main/Lean/PAPER.md}{Lean~4 formalization}
+proves Theorem~\ref{main} for two-site operators and both the infinite-chain
+and periodic-ring statements of Corollary~\ref{cor:charges}.
+It expresses $SU(2)$ invariance by commutation with the three total spin
+generators, as in Section~2. The proofs include the canonical boost
+hierarchy and the separate bounds on ring size in Appendix~\ref{app:charges}.
+For Lemma~\ref{lem:fusion}, the normalized Yang--Baxter equation is proved
+over $\mathbb C$ whenever $s,z,s+z$ all lie outside $\{1,\ldots,n\}$.
+
 \section*{Declaration of Generative AI Use}
-The substantive mathematical research reported in this manuscript, including the
-discovery of the results and the development of their proofs, was carried out by
-generative AI, primarily OpenAI's ChatGPT, within a research workflow designed and
-directed by the author. Generative AI was also used in the preparation of the manuscript.
-Generative AI was also used to develop the accompanying Lean 4 formalization.
-The author takes full responsibility for the content of the manuscript.
+The author designed and directed the research. Generative AI, primarily
+OpenAI's ChatGPT, discovered the results and developed the proofs.
+Generative AI also assisted with the manuscript and the Lean~4 formalization.
 
 \begin{thebibliography}{9}
 \bibitem{Kennedy} T. Kennedy, Solutions of the Yang--Baxter equation for isotropic quantum spin chains, \emph{J. Phys. A} \textbf{25}, 2809--2817 (1992), \href{https://doi.org/10.1088/0305-4470/25/10/010}{doi:10.1088/0305-4470/25/10/010}.

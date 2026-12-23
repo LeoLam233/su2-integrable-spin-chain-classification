@@ -11,6 +11,12 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Check repository checksums and paper references
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS --quiet
+          cd Lean
+          python3 verification/check_paper.py
       - name: Install Lean toolchain manager
         run: |
           set -euo pipefail
@@ -23,3 +29,6 @@ jobs:
           cd Lean
           elan toolchain install leanprover/lean4:v4.34.1
           bash verification/verify.sh ./verification_output
+      - name: Compare proof dependencies and check mapped Lean declarations
+        working-directory: Lean
+        run: python3 verification/check_paper.py --replay ./verification_output

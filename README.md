@@ -1,6 +1,6 @@
 # All-spin classification of isotropic nearest-neighbour integrable chains
 
-**Dehao Lin** · School of Physics, Sun Yat-sen University, Guangzhou 510275, China
+**Dehao Lin** · [ORCID](https://orcid.org/0009-0001-4551-8490) · School of Physics, Sun Yat-sen University, Guangzhou 510275, China
 
 Correspondence [lindh9@mail2.sysu.edu.cn](mailto:lindh9@mail2.sysu.edu.cn)
 
@@ -12,21 +12,14 @@ For the classified families, the canonical boost hierarchy gives mutually commut
 
 ## Lean formalization and verification
 
-The Lean project proves the operator-level classification, both exact-range conservation corollaries, and the normalized rational Yang–Baxter equation over complex parameters away from the poles of all three arguments. See the [paper-to-Lean map](Lean/README.md#paper-to-lean-map) and the [recorded kernel verification](Lean/evidence/README.md).
+The Lean 4 project proves the operator classification in Theorem 1 and the infinite-chain and periodic-ring statements of Corollary 2. It also proves the normalized rational Yang–Baxter equation for complex parameters whenever s, z and s + z avoid the spectral poles.
 
-The [verification guide](Lean/verification/README.md) lists the Linux requirements, pinned dependencies, and replay options. Run the following commands from the repository root.
+[Paper and Lean proofs](Lean/PAPER.md) · [Main statements](Lean/README.md#paper-to-lean-map) · [Kernel verification](Lean/evidence/README.md) · [Reproduction guide](Lean/verification/README.md)
 
-```sh
-sha256sum -c SHA256SUMS
-cd Lean
-elan toolchain install leanprover/lean4:v4.34.1
-bash verification/verify.sh ./verification_output
-```
+## Contributions
 
-The script checks the sources and dependency revisions, builds the project, audits the axiom dependencies of 36 declarations, and runs nine kernel checks followed by an aggregate `leanchecker --fresh` replay.
+Dehao Lin designed and directed the research. Generative AI, primarily OpenAI’s ChatGPT, discovered the results and developed the proofs. Generative AI also assisted with the manuscript and the Lean formalization.
 
-## Licenses and versions
+## Licenses
 
 The paper and its source are licensed under [CC BY 4.0](LICENSE-PAPER). The Lean project is licensed under [Apache 2.0](LICENSE). See [copyright and scope](COPYRIGHT.md), [dependency and font notices](Lean/THIRD_PARTY_NOTICES.md), and [citation metadata](CITATION.cff).
-
-The [previous public manuscript and verification materials](https://github.com/LeoLam233/su2-integrable-spin-chain-classification/tree/ab2dbd14ddeec9bb90e22b93826df5fea883626e) are available in the original commit.
